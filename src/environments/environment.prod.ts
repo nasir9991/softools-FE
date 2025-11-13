@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  API: 'http://43.205.109.19:8083/softools/api',
+  API: 'http://3.111.43.255:8083/softools/api',
 };
