@@ -14,8 +14,8 @@ spec:
         app: softools-fe
     spec:
       containers:
-        - name: softools-fe
-          image: nasir9991/softools-FE:latest
+        - name: softools-FE
+          image: nasir9991/softool-FE:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 80

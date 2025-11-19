@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: softoolshop
-          image: inddocker786/softoolshop:latest
+          image: nasir9991/softoolshop:latest
           imagePullPolicy: Always
           ports:
             - containerPort: 8083
