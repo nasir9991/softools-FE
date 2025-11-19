@@ -1,18 +1,21 @@
-FROM nginx:alpine
+# ---------- Stage 1: Build Angular app ----------
+FROM node:18 AS build
+WORKDIR /app
 
-# Remove default html
-RUN rm -rf /usr/share/nginx/html/*
+COPY package*.json ./
+RUN npm install
 
-# Copy built Angular app
-COPY dist/softools /usr/share/nginx/html
+COPY . .
+RUN npm run build
 
-# Copy SSL certs
-COPY ssl/fullchain.pem /etc/ssl/certs/fullchain.pem
-COPY ssl/private.key /etc/ssl/private/private.key
+# ---------- Stage 2: Serve with Nginx ----------
+FROM nginx:stable
+WORKDIR /usr/share/nginx/html
 
-# Copy custom Nginx config
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+RUN rm -rf ./*
 
-EXPOSE 443
+# Adjust path if your Angular output folder differs
+COPY --from=build /app/dist/softools/ .
 
+EXPOSE 80
 CMD ["nginx", "-g", "daemon off;"]
